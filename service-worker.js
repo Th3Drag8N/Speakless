@@ -1,11 +1,13 @@
-const CACHE_NAME = 'speakless-v1';
+const CACHE_NAME = 'speakless-v3';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './app.js',
   './phrases.json',
-  './manifest.json'
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', e => {
