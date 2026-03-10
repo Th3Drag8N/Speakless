@@ -1,0 +1,78 @@
+{
+  "categories": [
+    {
+      "id": "classroom",
+      "name": "Classroom",
+      "icon": "📘",
+      "phrases": [
+        "Present",
+        "Doubt",
+        "Repeat please",
+        "Slower please",
+        "I have a question",
+        "Can you explain?",
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "id": "social",
+      "name": "Social",
+      "icon": "👥",
+      "phrases": [
+        "Bro wait",
+        "Coming",
+        "Where?",
+        "What happened",
+        "Let's go",
+        "One minute",
+        "See you later",
+        "Thanks"
+      ]
+    },
+    {
+      "id": "basic",
+      "name": "Basic Needs",
+      "icon": "🍔",
+      "phrases": [
+        "Water",
+        "Food",
+        "Washroom",
+        "Help",
+        "I'm okay",
+        "I need rest",
+        "Medicine",
+        "Call someone"
+      ]
+    },
+    {
+      "id": "reactions",
+      "name": "Reactions",
+      "icon": "😂",
+      "phrases": [
+        "👍",
+        "👎",
+        "😂",
+        "😐",
+        "😭",
+        "🤦‍♂️",
+        "❤️",
+        "🙏"
+      ]
+    }
+  ],
+  "suggestions": [
+    "One minute",
+    "Wait",
+    "Coming",
+    "Explain again",
+    "I didn't understand",
+    "Let's go",
+    "Yes",
+    "No",
+    "Thanks",
+    "Sorry",
+    "Help",
+    "Please"
+  ]
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Speakless — Communicate without speaking">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>Speakless</title>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ═══ Header ═══ -->
+  <header class="header">
+    <div class="header-title">
+      <span class="logo">💬</span> Speakless
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="btnHistory" aria-label="History">📋</button>
+      <button class="icon-btn" id="btnSettings" aria-label="Settings">⚙️</button>
+    </div>
+  </header>
+
+  <!-- ═══ HOME VIEW ═══ -->
+  <div id="view-home" class="view active">
+    <!-- Category Tabs -->
+    <div class="tabs" id="categoryTabs"></div>
+
+    <!-- Phrases Grid -->
+    <div class="phrases-grid" id="phrasesGrid"></div>
+
+    <!-- Input Area -->
+    <div class="input-area">
+      <div class="suggestions" id="suggestions"></div>
+      <div class="input-row">
+        <button class="input-btn btn-clear" id="btnClear" aria-label="Clear">✕</button>
+        <input type="text" id="messageInput" placeholder="Type a message…" autocomplete="off" enterkeyhint="send">
+        <button class="input-btn btn-speak" id="btnSpeak" aria-label="Speak">🔊</button>
+        <button class="input-btn btn-send" id="btnSend" aria-label="Send">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ HISTORY VIEW ═══ -->
+  <div id="view-history" class="view">
+    <div class="history-list" id="historyList"></div>
+    <div class="history-actions">
+      <button id="btnClearHistory">🗑 Clear History</button>
+    </div>
+  </div>
+
+  <!-- ═══ SETTINGS VIEW ═══ -->
+  <div id="view-settings" class="view">
+    <div class="settings-content">
+
+      <!-- Speech -->
+      <div class="settings-group">
+        <div class="settings-group-title">🔊 Speech</div>
+        <div class="setting-row">
+          <span class="setting-label">Auto speak on send</span>
+          <label class="toggle"><input type="checkbox" id="setAutoSpeak"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">Language</span>
+          <select id="setLangMode" class="voice-select">
+            <option value="auto">Auto-detect</option>
+            <option value="en">English</option>
+            <option value="hi">Hindi / Hinglish</option>
+            <option value="mr">Marathi</option>
+          </select>
+        </div>
+        <div class="setting-row voice-row">
+          <span class="setting-label">🇬🇧 English voice</span>
+          <select id="setVoiceEN" class="voice-select"></select>
+          <button class="test-voice-btn" id="btnTestEN">▶</button>
+        </div>
+        <div class="setting-row voice-row">
+          <span class="setting-label">🇮🇳 Hindi voice</span>
+          <select id="setVoiceHI" class="voice-select"></select>
+          <button class="test-voice-btn" id="btnTestHI">▶</button>
+        </div>
+        <div class="setting-row voice-row">
+          <span class="setting-label">🇮🇳 Marathi voice</span>
+          <select id="setVoiceMR" class="voice-select"></select>
+          <button class="test-voice-btn" id="btnTestMR">▶</button>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">Speed</span>
+          <span class="setting-value" id="speedVal">1.0</span>
+          <input type="range" class="range-slider" id="setSpeed" min="0.5" max="2" step="0.1">
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">Pitch</span>
+          <span class="setting-value" id="pitchVal">1.0</span>
+          <input type="range" class="range-slider" id="setPitch" min="0.5" max="2" step="0.1">
+        </div>
+      </div>
+
+      <!-- Display -->
+      <div class="settings-group">
+        <div class="settings-group-title">🎨 Display</div>
+        <div class="setting-row">
+          <span class="setting-label">Font size</span>
+          <span class="setting-value" id="fontVal">1.0x</span>
+          <input type="range" class="range-slider" id="setFontSize" min="0.8" max="1.6" step="0.1">
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">Bold text</span>
+          <label class="toggle"><input type="checkbox" id="setBold"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">Theme</span>
+          <div class="theme-options">
+            <button class="theme-opt" data-theme="dark">Dark</button>
+            <button class="theme-opt" data-theme="light">Light</button>
+            <button class="theme-opt" data-theme="amoled">AMOLED</button>
+            <button class="theme-opt" data-theme="high-vis">High Vis</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Behavior -->
+      <div class="settings-group">
+        <div class="settings-group-title">📱 Behavior</div>
+        <div class="setting-row">
+          <span class="setting-label">Auto fullscreen on tap</span>
+          <label class="toggle"><input type="checkbox" id="setAutoFs"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">Vibrate on send</span>
+          <label class="toggle"><input type="checkbox" id="setVibrate"><span class="toggle-slider"></span></label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ Bottom Nav ═══ -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-view="home">
+      <span class="nav-icon">💬</span>
+      <span>Home</span>
+    </button>
+    <button class="nav-item" data-view="history">
+      <span class="nav-icon">📋</span>
+      <span>History</span>
+    </button>
+    <button class="nav-item" data-view="settings">
+      <span class="nav-icon">⚙️</span>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+</div>
+
+<!-- ═══ Fullscreen Overlay ═══ -->
+<div class="fullscreen-display" id="fullscreenDisplay">
+  <span class="fullscreen-nav left">‹</span>
+  <div class="fullscreen-text" id="fullscreenText"></div>
+  <span class="fullscreen-nav right">›</span>
+  <div class="fullscreen-counter" id="fullscreenCounter"></div>
+  <button class="fullscreen-speak-btn" id="fullscreenSpeakBtn">🔊 Speak</button>
+  <div class="fullscreen-hint" id="fullscreenHint">tap anywhere to close · swipe to navigate</div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
